@@ -1,0 +1,33 @@
+.chart-container {
+  height: 300px;
+  width: 100%;
+  position: relative;
+}
+
+canvas {
+  max-height: 300px;
+}
+
+/* Fix for potential flex issues */
+.flex-1 {
+  min-height: 0;
+}
+
+.overflow-auto {
+  overflow: auto;
+}
+/* Add to your component's styles */
+.fixed {
+  animation: slideIn 0.5s forwards;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}

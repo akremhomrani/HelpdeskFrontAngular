@@ -1,0 +1,100 @@
+    <div
+      class="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center z-50"
+      *ngIf="showModal"
+    >
+      <div class="bg-white rounded-lg shadow-lg w-full max-w-4xl p-6 relative max-h-[90vh] overflow-hidden">
+        <div class="flex justify-between items-center border-b pb-4">
+          <h2 class="text-2xl font-semibold">
+            AI Analysis for Ticket #{{ ticket?.id || 'N/A' }}
+          </h2>
+          <button class="text-gray-600 hover:text-gray-800" (click)="close.emit()">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+          </button>
+        </div>
+        
+        <div class="mt-4 flex-1 overflow-hidden">
+          <div
+            *ngIf="isAILoading"
+            class="flex justify-center items-center h-24"
+          >
+            <div class="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500"></div>
+          </div>
+          
+          <p *ngIf="aiError" class="text-red-500 bg-red-50 p-3 rounded-lg border border-red-200">
+            <strong>Error:</strong> {{ aiError }}
+          </p>
+          
+          <div class="space-y-4 max-h-[60vh] overflow-y-auto pr-2">
+            <div
+              *ngFor="let message of aiChatHistory; trackBy: trackByIndex"
+              [ngClass]="{
+                'flex justify-end': message.role === 'user',
+                'flex justify-start': message.role === 'ai'
+              }"
+              class="animate-fade-in"
+            >
+              <div
+                class="p-4 rounded-lg max-w-[85%] shadow-sm"
+                [ngClass]="{
+                  'bg-blue-100 text-blue-900 border border-blue-200': message.role === 'user',
+                  'bg-gray-50 text-gray-900 border border-gray-200': message.role === 'ai'
+                }"
+              >
+                <div class="flex items-center mb-2">
+                  <div class="w-6 h-6 rounded-full mr-2 flex items-center justify-center text-xs font-bold"
+                       [ngClass]="{
+                         'bg-blue-500 text-white': message.role === 'user',
+                         'bg-gray-500 text-white': message.role === 'ai'
+                       }">
+                    {{ message.role === 'user' ? 'U' : 'AI' }}
+                  </div>
+                  <p class="text-sm font-semibold">
+                    {{ message.role === 'user' ? 'You' : 'AI Assistant' }}
+                  </p>
+                </div>
+                
+                <!-- Formatted content display -->
+                <div class="formatted-content" [innerHTML]="formatMessage(message.content)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <form [formGroup]="aiPromptForm" (ngSubmit)="sendFollowUpPrompt()" class="mt-4 border-t pt-4">
+          <div class="flex items-end space-x-2">
+            <div class="flex-1">
+              <textarea
+                formControlName="prompt"
+                placeholder="Ask a follow-up question about this ticket..."
+                rows="2"
+                class="w-full p-3 border rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                [ngClass]="{ 'border-red-500': aiPromptForm.get('prompt')?.invalid && aiPromptForm.get('prompt')?.touched }"
+                (keydown)="onEnterKey($event)"
+              ></textarea>
+              <div *ngIf="aiPromptForm.get('prompt')?.invalid && aiPromptForm.get('prompt')?.touched" 
+                   class="text-red-500 text-sm mt-1">
+                Please enter a question or prompt.
+              </div>
+            </div>
+            <button
+              type="submit"
+              class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors flex items-center space-x-2"
+              [disabled]="aiPromptForm.invalid || isAILoading"
+            >
+              <span *ngIf="!isAILoading">Send</span>
+              <span *ngIf="isAILoading">Sending...</span>
+              <svg *ngIf="!isAILoading" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>

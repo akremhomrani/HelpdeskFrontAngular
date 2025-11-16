@@ -1,0 +1,18 @@
+.review-dialog {
+  min-width: 400px;
+  
+  .full-width {
+    width: 100%;
+    margin-bottom: 16px;
+  }
+  
+  .hint {
+    color: #f44336;
+    font-size: 0.8em;
+    margin-top: -16px;
+  }
+  
+  mat-dialog-actions {
+    padding: 16px 24px;
+  }
+}

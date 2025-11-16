@@ -1,0 +1,28 @@
+export enum Permissions {
+  ADD_USER = 'ADD_USER',
+  EDIT_USER = 'EDIT_USER',
+  ADD_CATEGORY = 'ADD_CATEGORY',
+  DELETE_CATEGORY = 'DELETE_CATEGORY',
+  ADD_ROLE = 'ADD_ROLE',
+  DELETE_ROLE = 'DELETE_ROLE',
+  EDIT_ROLE_PERMISSIONS = 'EDIT_ROLE_PERMISSIONS',
+  EDIT_USER_PERMISSIONS = 'EDIT_USER_PERMISSIONS',
+  VIEW_ALL_TICKETS = 'VIEW_ALL_TICKETS',
+  VIEW_ALL_USERS = 'VIEW_ALL_USERS',
+  ACTIVATE_USER = 'ACTIVATE_USER',
+  DEACTIVATE_USER = 'DEACTIVATE_USER',
+  CREATE_TICKET = 'CREATE_TICKET',
+  VIEW_TICKET_DETAIL = 'VIEW_TICKET_DETAIL',
+  ACCEPT_TICKET = 'ACCEPT_TICKET',
+  EDIT_TICKET = 'EDIT_TICKET',
+  ACCEPT_TICKET_SUPPORT = 'ACCEPT_TICKET_SUPPORT',
+ 
+}
+export function formatPermission(permission: Permissions): string {
+  return permission
+    .toString()
+    .toLowerCase()
+    .split('_')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}

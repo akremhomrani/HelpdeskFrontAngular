@@ -1,0 +1,12 @@
+:host {
+  display: block;
+}/* These should be in your global styles or component styles */
+.error-snackbar {
+  background-color: #f44336;
+  color: white;
+}
+
+.success-snackbar {
+  background-color: #4caf50;
+  color: white;
+}

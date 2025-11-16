@@ -1,0 +1,50 @@
+ <div class="bg-white rounded-lg">
+      <h2 class="text-lg font-semibold text-gray-800 mb-4">
+        {{ editMode ? 'Edit Category' : 'Add Category' }}
+      </h2>
+      <form [formGroup]="categoryForm" (ngSubmit)="onSubmit()">
+        <div class="mb-4">
+          <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
+            placeholder="Enter category name"
+            [class.border-red-500]="hasError('name')"
+            required
+          />
+          <p *ngIf="hasError('name')" class="mt-1 text-sm text-red-600">
+            {{ getError('name') }}
+          </p>
+        </div>
+
+        <div class="mb-4">
+          <label for="description" class="block text-sm font-medium text-gray-700">Description</label>
+          <textarea
+            id="description"
+            formControlName="description"
+            rows="Enter description (optional)"
+            class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
+            placeholder="Optional description"
+          ></textarea>
+        </div>
+
+        <div class="flex justify-end space-x-3">
+          <button
+            type="button"
+            (click)="cancel()"
+            class="px-4 py-2 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-100"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            [disabled]="categoryForm.invalid || isSubmitting"
+            class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:bg-gray-400"
+          >
+            {{ editMode ? 'Update' : 'Create' }}
+          </button>
+        </div>
+      </form>
+    </div>

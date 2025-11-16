@@ -1,0 +1,7 @@
+pop up to view user detail
+popu ticket detail
+user ticket
+add changing status: DONE
+transfer button (please need more information) 
+add viewing attachement
+client can close the ticket

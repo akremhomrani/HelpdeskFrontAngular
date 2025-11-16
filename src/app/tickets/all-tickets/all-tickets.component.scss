@@ -1,0 +1,84 @@
+.tickets-table th {
+  @apply text-left text-xs font-medium text-gray-500 uppercase tracking-wider;
+}
+
+.tickets-table th:hover {
+  @apply bg-gray-100 cursor-pointer;
+}
+
+
+::-webkit-scrollbar {
+  @apply w-2 h-2;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 rounded;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded hover:bg-gray-400;
+}
+
+
+@media (max-width: 768px) {
+  .tickets-table {
+    @apply table-fixed;
+  }
+  
+  .tickets-table th:nth-child(4),
+  .tickets-table td:nth-child(4),
+  .tickets-table th:nth-child(5),
+  .tickets-table td:nth-child(5) {
+    @apply hidden;
+  }
+}
+
+@media (max-width: 640px) {
+  .tickets-table th:nth-child(6),
+  .tickets-table td:nth-child(6) {
+    @apply hidden;
+  }
+}
+
+/* Animation for filter dropdown */
+.filter-menu {
+  @apply origin-top-right transition-all duration-200 ease-out;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Badge styles */
+.status-badge {
+  @apply inline-flex px-2 py-1 text-xs font-medium rounded-full;
+}
+
+.priority-badge {
+  @apply inline-flex px-2 py-1 text-xs font-medium rounded-full;
+}
+
+/* Empty state animations */
+.empty-state-icon {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

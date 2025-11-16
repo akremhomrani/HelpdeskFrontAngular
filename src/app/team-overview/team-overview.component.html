@@ -1,0 +1,103 @@
+<div class="bg-white rounded-lg shadow p-6">
+  <h2 class="text-lg font-semibold text-gray-800 mb-4">Team Overview</h2>
+
+  <!-- Clients -->
+  <div class="flex items-center mb-4">
+    <div class="p-2 rounded-full bg-blue-100 mr-3">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-6 w-6 text-blue-600"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+        <circle cx="9" cy="7" r="4" />
+      </svg>
+    </div>
+    <div class="flex-1">
+      <div class="flex justify-between items-center">
+        <p class="text-gray-600 font-medium">Our Clients</p>
+        <p class="text-lg font-bold text-gray-800">{{ teamStats.clients }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Developers -->
+  <div class="flex items-center mb-4">
+    <div class="p-2 rounded-full bg-purple-100 mr-3">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-6 w-6 text-purple-600"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polyline points="16 18 22 12 16 6" />
+        <polyline points="8 6 2 12 8 18" />
+      </svg>
+    </div>
+    <div class="flex-1">
+      <div class="flex justify-between items-center">
+        <p class="text-gray-600 font-medium">Our Developers</p>
+        <p class="text-lg font-bold text-gray-800">{{ teamStats.developers }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Support Team -->
+  <div class="flex items-center">
+    <div class="p-2 rounded-full bg-green-100 mr-3">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-6 w-6 text-green-600"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"
+        />
+        <path d="M21 16v2a4 4 0 0 1-4 4h-5" />
+      </svg>
+    </div>
+    <div class="flex-1">
+      <div class="flex justify-between items-center">
+        <p class="text-gray-600 font-medium">Support Team</p>
+        <p class="text-lg font-bold text-gray-800">{{ teamStats.support }}</p>
+      </div>
+    </div>
+  </div>
+
+ <!-- Recent Activities -->
+  <div class="mt-6">
+    <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">Recent Activities</h3>
+    <div class="space-y-3">
+      @for (activity of recentActivities; track activity.time) {
+        <div class="flex items-start">
+          <div class="h-8 w-8 rounded-full bg-gray-200 flex items-center justify-center mr-3 text-gray-500">
+            {{activity.userInitial}}
+          </div>
+          <div>
+            <p class="text-sm">
+              <span class="font-semibold text-gray-700">{{activity.user}}</span>
+              <span class="text-gray-500">{{activity.action}}</span>
+            </p>
+            <p class="text-xs text-gray-400">{{activity.time}}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,278 @@
+<div class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="edit-user-title">
+  <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[95vh] overflow-hidden">
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-white bg-opacity-20 rounded-lg flex items-center justify-center">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"></path>
+          </svg>
+        </div>
+        <div>
+          <h2 id="edit-user-title" class="text-xl font-bold">Edit User</h2>
+          <p class="text-blue-100 text-sm">{{ editUser?.name || 'Update user information' }}</p>
+        </div>
+      </div>
+      <button 
+        type="button" 
+        (click)="cancel()" 
+        class="text-white hover:bg-white hover:bg-opacity-20 p-2 rounded-lg transition-colors duration-200" 
+        aria-label="Close"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Form Content -->
+    <div class="overflow-y-auto max-h-[calc(95vh-140px)]">
+      <form (ngSubmit)="updateUser()" #userForm="ngForm" class="p-6 space-y-6" *ngIf="editUser">
+        <!-- Basic Information Section -->
+        <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
+            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+            </svg>
+            Basic Information
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label for="edit-name" class="block text-sm font-medium text-gray-700 mb-2">
+                Full Name <span class="text-red-500">*</span>
+              </label>
+              <input
+                id="edit-name"
+                type="text"
+                [(ngModel)]="editUser.name"
+                name="name"
+                required
+                #nameInput="ngModel"
+                class="block w-full rounded-lg border-gray-300 bg-white text-gray-900 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:ring-opacity-20 transition-all duration-200"
+                [class.border-red-300]="nameInput.invalid && nameInput.touched"
+                [class.focus:border-red-500]="nameInput.invalid && nameInput.touched"
+                [class.focus:ring-red-500]="nameInput.invalid && nameInput.touched"
+                placeholder="Enter full name"
+                aria-required="true"
+              />
+              <p *ngIf="nameInput.invalid && nameInput.touched" class="mt-1 text-sm text-red-600">
+                Name is required
+              </p>
+            </div>
+            
+            <div>
+              <label for="edit-email" class="block text-sm font-medium text-gray-700 mb-2">
+                Email Address <span class="text-red-500">*</span>
+              </label>
+              <input
+                id="edit-email"
+                type="email"
+                [(ngModel)]="editUser.email"
+                name="email"
+                required
+                email
+                #emailInput="ngModel"
+                class="block w-full rounded-lg border-gray-300 bg-white text-gray-900 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:ring-opacity-20 transition-all duration-200"
+                [class.border-red-300]="emailInput.invalid && emailInput.touched"
+                [class.focus:border-red-500]="emailInput.invalid && emailInput.touched"
+                [class.focus:ring-red-500]="emailInput.invalid && emailInput.touched"
+                placeholder="Enter email address"
+                aria-required="true"
+              />
+              <p *ngIf="emailInput.invalid && emailInput.touched" class="mt-1 text-sm text-red-600">
+                <span *ngIf="emailInput.errors?.['required']">Email is required</span>
+                <span *ngIf="emailInput.errors?.['email']">Please enter a valid email address</span>
+              </p>
+            </div>
+            
+            <div>
+              <label for="edit-contact" class="block text-sm font-medium text-gray-700 mb-2">
+                Phone Number
+              </label>
+              <input
+                id="edit-contact"
+                type="tel"
+                [(ngModel)]="editUser.contact"
+                name="contact"
+                class="block w-full rounded-lg border-gray-300 bg-white text-gray-900 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:ring-opacity-20 transition-all duration-200"
+                placeholder="Enter phone number"
+              />
+            </div>
+            
+            <div>
+              <label for="edit-role" class="block text-sm font-medium text-gray-700 mb-2">
+                Role <span class="text-red-500">*</span>
+              </label>
+              <select
+                id="edit-role"
+                [(ngModel)]="editUser.role"
+                name="role"
+                required
+                (ngModelChange)="updatePermissions()"
+                class="block w-full rounded-lg border-gray-300 bg-white text-gray-900 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:ring-opacity-20 transition-all duration-200"
+                aria-required="true"
+              >
+                <option *ngFor="let role of roleValues; trackBy: trackByRole" [value]="role">
+                  {{ formatRole(role) }}
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Permissions Section -->
+        <div class="bg-white rounded-lg p-4 border border-gray-200">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
+            <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+            </svg>
+            Permissions
+          </h3>
+          <div class="max-h-48 overflow-y-auto border border-gray-200 rounded-lg p-3 bg-gray-50">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <label *ngFor="let permission of availablePermissions; trackBy: trackByPermission" 
+                     class="flex items-center p-2 rounded hover:bg-white transition-colors duration-150">
+                <input
+                  type="checkbox"
+                  [checked]="selectedPermissions[permission]"
+                  (change)="togglePermission(permission)"
+                  [disabled]="roleDefaultPermissions[editUser.role].includes(permission)"
+                  class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded transition-all duration-150"
+                />
+                <span class="ml-3 text-sm text-gray-700 flex-1">
+                  {{ formatPermission(permission) }}
+                  <span *ngIf="roleDefaultPermissions[editUser.role]?.includes(permission)" 
+                        class="inline-block ml-2 px-2 py-0.5 text-xs bg-blue-100 text-blue-800 rounded-full">
+                    Default
+                  </span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Categories Section -->
+        <div *ngIf="editUser.role === role.DEVELOPER || editUser.role === role.TECH_SUPPORT" 
+             class="bg-white rounded-lg p-4 border border-gray-200">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
+            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+            </svg>
+            Categories
+          </h3>
+          <div class="max-h-48 overflow-y-auto border border-gray-200 rounded-lg p-3 bg-gray-50">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <label *ngFor="let category of availableCategories; trackBy: trackByCategory" 
+                     class="flex items-center p-2 rounded hover:bg-white transition-colors duration-150">
+                <input
+                  type="checkbox"
+                  [checked]="selectedCategories[category.id]"
+                  (change)="toggleCategory(category)"
+                  class="h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded transition-all duration-150"
+                />
+                <span class="ml-3 text-sm text-gray-700">{{ formatCategory(category) }}</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Section -->
+        <div class="bg-white rounded-lg p-4 border border-gray-200">
+          <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
+            <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            Status
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors duration-150 cursor-pointer">
+              <input
+                type="checkbox"
+                [(ngModel)]="editUser.active"
+                name="active"
+                class="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded"
+              />
+              <div class="ml-3">
+                <span class="text-sm font-medium text-gray-700">Active</span>
+                <p class="text-xs text-gray-500">User can access the system</p>
+              </div>
+            </label>
+            
+            <label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors duration-150 cursor-pointer">
+              <input
+                type="checkbox"
+                [(ngModel)]="editUser.disabled"
+                name="disabled"
+                class="h-4 w-4 text-red-600 focus:ring-red-500 border-gray-300 rounded"
+              />
+              <div class="ml-3">
+                <span class="text-sm font-medium text-gray-700">Disabled</span>
+                <p class="text-xs text-gray-500">User account is disabled</p>
+              </div>
+            </label>
+            
+            <label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors duration-150 cursor-pointer">
+              <input
+                type="checkbox"
+                [(ngModel)]="editUser.pending"
+                name="pending"
+                class="h-4 w-4 text-yellow-600 focus:ring-yellow-500 border-gray-300 rounded"
+              />
+              <div class="ml-3">
+                <span class="text-sm font-medium text-gray-700">Pending</span>
+                <p class="text-xs text-gray-500">Awaiting approval</p>
+              </div>
+            </label>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="bg-gray-50 px-6 py-4 border-t border-gray-200 flex flex-col-reverse sm:flex-row justify-between items-center gap-4">
+      <div class="text-sm text-gray-500 flex items-center gap-1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        Fields marked with <span class="text-red-500">*</span> are required
+      </div>
+      
+      <div class="flex flex-col-reverse sm:flex-row gap-3 w-full sm:w-auto">
+        <button
+          type="button"
+          (click)="cancel()"
+          class="w-full sm:w-auto px-6 py-2 text-sm font-medium rounded-lg bg-gray-200 text-gray-800 hover:bg-gray-300 focus:ring-2 focus:ring-gray-500 focus:ring-opacity-20 transition-all duration-200"
+          aria-label="Cancel"
+        >
+          Cancel
+        </button>
+        
+        <button
+          type="submit"
+          (click)="updateUser()"
+          class="w-full sm:w-auto px-6 py-2 text-sm font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-opacity-20 transition-all duration-200 flex items-center justify-center gap-2"
+          [disabled]="!editUser?.name || !editUser?.email || isLoading"
+          [class.opacity-50]="!editUser?.name || !editUser?.email || isLoading"
+          [class.cursor-not-allowed]="!editUser?.name || !editUser?.email || isLoading"
+          aria-label="Update User"
+        >
+          <svg *ngIf="isLoading" class="w-4 h-4 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+          </svg>
+          <svg *ngIf="!isLoading" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          {{ isLoading ? 'Updating...' : 'Update User' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div *ngIf="isLoading" class="absolute inset-0 bg-white bg-opacity-75 flex items-center justify-center">
+      <div class="flex flex-col items-center gap-3">
+        <div class="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+        <p class="text-sm text-gray-600">Updating user...</p>
+      </div>
+    </div>
+  </div>
+</div>

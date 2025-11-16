@@ -1,0 +1,46 @@
+<div class="p-6">
+  <h2 class="text-xl font-semibold mb-4">Transfer Ticket</h2>
+  
+  <form [formGroup]="transferForm" (ngSubmit)="submitTransfer()">
+    <div class="mb-4">
+      <label class="block text-gray-700 text-sm font-bold mb-2" for="newAssigneeId">
+        Assign To
+      </label>
+<select
+  id="newAssigneeId"
+  formControlName="newAssigneeId"
+  class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+  [class.border-red-500]="transferForm.get('newAssigneeId')?.invalid && transferForm.get('newAssigneeId')?.touched"
+>
+  <option [ngValue]="null" disabled>Select a user</option>
+  <option *ngFor="let user of users" [ngValue]="user.id">
+    {{ formatUserDisplay(user) }}
+  </option>
+</select>
+      <div *ngIf="transferForm.get('newAssigneeId')?.invalid && transferForm.get('newAssigneeId')?.touched" 
+           class="text-red-500 text-xs mt-1">
+        <div *ngIf="transferForm.get('newAssigneeId')?.errors?.['required']">
+          Please select a user to transfer the ticket to
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-end gap-3 mt-6">
+      <button 
+        type="button"
+        (click)="closeDialog()"
+        class="px-4 py-2 bg-gray-200 text-gray-800 rounded hover:bg-gray-300 transition"
+      >
+        Cancel
+      </button>
+      <button 
+        type="submit" 
+        [disabled]="transferForm.invalid || isLoading"
+        class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition disabled:bg-blue-300"
+      >
+        <span *ngIf="!isLoading">Transfer</span>
+        <span *ngIf="isLoading">Processing...</span>
+      </button>
+    </div>
+  </form>
+</div>
